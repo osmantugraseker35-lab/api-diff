@@ -1,0 +1,31 @@
+# sapma
+
+[Tarayıcıda dene](https://osmantugraseker35-lab.github.io/sapma/) · [English demo](https://osmantugraseker35-lab.github.io/sapma/?lang=en)
+
+API yanıtlarının örneklerini karşılaştırır. Bir alan kaybolduğunda, türü değiştiğinde veya dizideki nesnelerin yalnızca bir kısmında görülmeye başladığında haber verir. Değer değişikliklerini ve sıralamayı yok sayar. Tarayıcıda veri göndermez. Node.js 22+ ile ek paket gerekmez.
+
+~~~sh
+node cli.mjs old.json plus.json
+node cli.mjs plus.json old.json --json
+node --test
+~~~
+
+İlk komut yeni `$.name` alanını gösterir. İkincisi aynı alanın kaybolduğunu bildirir ve 1 ile çıkar. CI içinde eski yanıtı ilk argüman olarak verin.
+
+| Kod | Anlamı |
+|---|---|
+| 0 | Fark yok veya yalnızca ekleme var |
+| 1 | Alan kaybı, kısmi kayıp veya tür değişikliği var. --siki ile eklemeler de dahildir. |
+| 2 | Dosya, kullanım, derinlik veya JSON hatası |
+
+## Sınırlar
+
+Bir JSON belgesi en fazla 128 düzey içerebilir. Dizi öğeleri ortak bir yapıda toplanır. Mesela `$[*].id` tüm kayıtlardaki id alanını temsil eder. Boş dizilerin öğeleri karşılaştırılmaz. Bir üst alan kaybolunca alt alanlar tek tek listelenmez. Örnekler eksik olabilir. Sonuçlar API uyumluluğunu kanıtlamaz. Tarayıcı ilk 500 farkı gösterir. CLI tüm farkları yazar.
+
+## Sorumluluk reddi
+
+Yazılımlar, maketler ve belgeler hata içerebilir. Önemli işlemlerden önce sonuçları doğrulayın ve verilerinizi yedekleyin. Hatalı hesaplama, eksik veya yanlış sonuç, veri kaybı, kullanım hatası ya da bu içeriklerin kullanımından doğabilecek diğer zararlar için yürürlükteki hukukun izin verdiği ölçüde hiçbir sorumluluk kabul etmiyorum.
+
+## Disclaimer
+
+Software, models and documentation may contain errors. Verify results and back up your data before important operations. To the extent permitted by applicable law, I accept no liability for calculation errors, incomplete or incorrect results, data loss, user mistakes or other damage arising from use of this material.
