@@ -83,3 +83,30 @@ el('lang').addEventListener('click', () => {
   url.searchParams.set('lang', next);
   el('lang').href = url.href;
 });
+
+(() => {
+    const lang = document.documentElement.lang;
+    document.documentElement.lang = lang;
+    const labels = {
+  "VS Code ve Visual Studio’da kullan": "Use with VS Code and Visual Studio",
+  "Yeni .json dosyasını aç. Komutu çalıştırınca önceki dosyayı seç. Alan ve tür değişiklikleri terminale yazılır. Node.js 24+ gerekir.": "Open the new JSON file, run the command and choose the previous file. The terminal lists field and type changes. Requires Node.js 24 or later.",
+  "VS Code’da sağ tıkla ve “Sapma: Önceki JSON dosyasıyla karşılaştır” komutunu seç. Visual Studio’da Araçlar → Harici Araçlar menüsüne Sapma komutunu ekle.": "In VS Code, right-click and choose “Sapma: Önceki JSON dosyasıyla karşılaştır”. In Visual Studio, add Sapma under Tools → External Tools.",
+  "Kurulum": "Installation",
+  "Koyu tema": "Dark theme",
+  "Açık tema": "Light theme"
+};
+    if (lang === 'en') {
+      const translate = value => {
+        const text = value.trim();
+        return Object.hasOwn(labels, text) ? value.replace(text, () => labels[text]) : value;
+      };
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (!node.parentElement.closest('script,style,pre,code,textarea,[contenteditable]')) node.data = translate(node.data);
+      }
+      for (const attr of ['aria-label','title','placeholder','data-koyu','data-acik']) {
+        for (const el of document.querySelectorAll('[' + attr + ']')) el.setAttribute(attr, translate(el.getAttribute(attr)));
+      }
+    }
+})();
