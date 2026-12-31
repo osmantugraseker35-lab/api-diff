@@ -1,5 +1,8 @@
 import { compare } from './compare.mjs';
-const en = new URLSearchParams(location.search).get('lang') === 'en';
+const requested = new URLSearchParams(location.search).get('lang');
+let saved;
+try { saved = localStorage.getItem('sapma-lang'); } catch {}
+const en = (['tr', 'en'].includes(requested) ? requested : saved) !== 'tr';
 const el = id => document.getElementById(id);
 const t = (tr, english) => en ? english : tr;
 document.documentElement.lang = t('tr','en');
@@ -19,7 +22,7 @@ if (en) {
   document.querySelector('.editor-info').textContent = 'Open the new JSON file, run Sapma, then select the previous file. Requires Node.js 24+.';
   document.querySelector('.editor-action').textContent = 'In VS Code, right-click and choose Sapma. In Visual Studio, add Sapma under Tools → External Tools.';
   document.querySelector('.editor-help').textContent = 'Setup';
-  el('lang').href = './';
+  el('lang').href = '?lang=tr';
   el('lang').textContent = 'Türkçe';
   el('home').href = '/en/';
 }
@@ -72,3 +75,11 @@ el('swap').onclick = () => { [a.value,b.value] = [b.value,a.value]; run(); };
 el('example').onclick = example;
 a.oninput = b.oninput = reset;
 example();
+
+el('lang').addEventListener('click', () => {
+  const next = en ? 'tr' : 'en';
+  try { localStorage.setItem('sapma-lang', next); } catch {}
+  const url = new URL(location.href);
+  url.searchParams.set('lang', next);
+  el('lang').href = url.href;
+});

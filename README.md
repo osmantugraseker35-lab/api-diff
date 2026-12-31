@@ -1,6 +1,6 @@
 # sapma
 
-[Tarayıcıda dene](https://osmantugraseker35-lab.github.io/sapma/) · [English demo](https://osmantugraseker35-lab.github.io/sapma/?lang=en)
+[Tarayıcıda dene](https://osmantugraseker35-lab.github.io/api-diff/) · [English demo](https://osmantugraseker35-lab.github.io/api-diff/?lang=en)
 
 API yanıtlarının örneklerini karşılaştırır. Bir alan kaybolduğunda, türü değiştiğinde veya dizideki nesnelerin yalnızca bir kısmında görülmeye başladığında haber verir. Değer değişikliklerini ve sıralamayı yok sayar. Tarayıcıda veri göndermez. Node.js 22+ ile ek paket gerekmez.
 
@@ -20,7 +20,7 @@ node --test
 
 ## İndir
 
-Windows için [sapma.exe](https://github.com/osmantugraseker35-lab/sapma/releases/latest/download/sapma.exe): indirip çift tıkla, kurulum istemez, internetsiz çalışır. Dosya imzalı olmadığı için Windows ilk açılışta uyarır; "Ek bilgi", sonra "Yine de çalıştır" de. Microsoft Edge WebView2 gerekir, Windows 11'de hazır gelir. Program her açılışta yeni sürüm var mı diye GitHub'a bakar ve kendini günceller.
+Windows için [api-diff.exe](https://github.com/osmantugraseker35-lab/api-diff/releases/latest/download/api-diff.exe): indirip çift tıkla, kurulum istemez, internetsiz çalışır. Dosya imzalı olmadığı için Windows ilk açılışta uyarır; "Ek bilgi", sonra "Yine de çalıştır" de. Microsoft Edge WebView2 gerekir, Windows 11'de hazır gelir. Program her açılışta yeni sürüm var mı diye GitHub'a bakar ve kendini günceller.
 
 ## VS Code ve Visual Studio
 
