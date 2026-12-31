@@ -15,6 +15,10 @@ const labels = {
 };
 for (const [id, value] of Object.entries(labels)) el(id).textContent = value;
 if (en) {
+  document.querySelector('.editor summary').textContent = 'Use in VS Code and Visual Studio';
+  document.querySelector('.editor-info').textContent = 'Open the new JSON file, run Sapma, then select the previous file. Requires Node.js 24+.';
+  document.querySelector('.editor-action').textContent = 'In VS Code, right-click and choose Sapma. In Visual Studio, add Sapma under Tools → External Tools.';
+  document.querySelector('.editor-help').textContent = 'Setup';
   el('lang').href = './';
   el('lang').textContent = 'Türkçe';
   el('home').href = '/en/';

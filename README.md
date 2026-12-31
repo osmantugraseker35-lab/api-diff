@@ -18,6 +18,13 @@ node --test
 | 1 | Alan kaybı, kısmi kayıp veya tür değişikliği var. --siki ile eklemeler de dahildir. |
 | 2 | Dosya, kullanım, derinlik veya JSON hatası |
 
+## VS Code ve Visual Studio
+
+Yeni .json dosyasını aç. Komutu çalıştırınca önceki dosyayı seç. Alan ve tür değişiklikleri terminale yazılır. Node.js 24+ gerekir.
+
+- **VS Code** için [VSIX paketini indir](https://github.com/osmantugraseker35-lab/editor-araclari/releases/latest/download/Editor-Araclari.vsix). Eklentiler menüsünde **Install from VSIX** ile kur. Dosyada sağ tıkla ve **Sapma: Önceki JSON dosyasıyla karşılaştır** komutunu seç.
+- **Visual Studio 2022 veya 2026** için [ZIP paketini indir](https://github.com/osmantugraseker35-lab/editor-araclari/releases/latest/download/VisualStudio.zip) ve sabit bir klasöre çıkar. **Araçlar → Harici Araçlar** altında Sapma komutunu [kurulum kılavuzundaki](https://github.com/osmantugraseker35-lab/editor-araclari#readme) ayarlarla ekle. Dosyayı kaydedip **Araçlar → Sapma** ile çalıştır.
+
 ## Sınırlar
 
 Bir JSON belgesi en fazla 128 düzey içerebilir. Dizi öğeleri ortak bir yapıda toplanır. Mesela `$[*].id` tüm kayıtlardaki id alanını temsil eder. Boş dizilerin öğeleri karşılaştırılmaz. Bir üst alan kaybolunca alt alanlar tek tek listelenmez. Örnekler eksik olabilir. Sonuçlar API uyumluluğunu kanıtlamaz. Tarayıcı ilk 500 farkı gösterir. CLI tüm farkları yazar.

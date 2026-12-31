@@ -16,9 +16,22 @@ button:hover{border-color:#153d39}#go{background:#c5f581;border-color:#a2d660}#g
 .row{display:grid;grid-template-columns:24% 38% 1fr;align-items:center;border-top:1px solid #d7e0db;padding:10px 0;gap:6px;overflow-wrap:anywhere}#out{margin-top:10px}code{font:15px Consolas,monospace}
 b{font-size:14px;color:#973b26}.added{color:#19674f}.type,.partial{color:#875311}footer{margin-top:22px;font-size:13px}footer p{max-width:90ch}
 @media(max-width:680px){section{grid-template-columns:1fr}.row{grid-template-columns:1fr}button{padding:10px}textarea{font-size:16px}main{padding-inline:16px}}
+
+details.editor { flex-basis: 100%; font-size: .94rem; line-height: 1.5; }
+.editor summary { cursor: pointer; font-weight: 650; width: fit-content; }
+.editor p { max-width: 78ch; margin: .4rem 0; }
+.editor-links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; padding-block: .3rem; }
+.editor-links a { text-underline-offset: .2em; color: inherit; }
+details.editor { margin-top: 12px; }
 </style>
 <main>
 <nav><strong>sapma</strong><div><a href="https://github.com/osmantugraseker35-lab/sapma">GitHub</a><a id="lang" href="?lang=en">English</a></div></nav>
+<details class="editor">
+        <summary>VS Code ve Visual Studio’da kullan</summary>
+        <p class="editor-info">Yeni .json dosyasını aç. Komutu çalıştırınca önceki dosyayı seç. Alan ve tür değişiklikleri terminale yazılır. Node.js 24+ gerekir.</p>
+        <p class="editor-action">VS Code’da sağ tıkla ve “Sapma: Önceki JSON dosyasıyla karşılaştır” komutunu seç. Visual Studio’da Araçlar → Harici Araçlar menüsüne Sapma komutunu ekle.</p>
+        <div class="editor-links"><a href="https://github.com/osmantugraseker35-lab/editor-araclari/releases/latest/download/Editor-Araclari.vsix">VS Code (.vsix)</a><a href="https://github.com/osmantugraseker35-lab/editor-araclari/releases/latest/download/VisualStudio.zip">Visual Studio (.zip)</a><a href="https://github.com/osmantugraseker35-lab/editor-araclari#readme" class="editor-help">Kurulum</a></div>
+      </details>
 <header><div><h1 id="title"></h1><p id="intro"></p></div><button id="example"></button></header>
 <section>
 <label><span id="before"></span>01<textarea id="a" spellcheck="false" rows="8"></textarea></label>
