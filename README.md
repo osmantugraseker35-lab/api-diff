@@ -18,6 +18,10 @@ node --test
 | 1 | Alan kaybı, kısmi kayıp veya tür değişikliği var. --siki ile eklemeler de dahildir. |
 | 2 | Dosya, kullanım, derinlik veya JSON hatası |
 
+## İndir
+
+Windows için [sapma.exe](https://github.com/osmantugraseker35-lab/sapma/releases/latest/download/sapma.exe): indirip çift tıkla, kurulum istemez, internetsiz çalışır. Dosya imzalı olmadığı için Windows ilk açılışta uyarır; "Ek bilgi", sonra "Yine de çalıştır" de. Microsoft Edge WebView2 gerekir, Windows 11'de hazır gelir. Program her açılışta yeni sürüm var mı diye GitHub'a bakar ve kendini günceller.
+
 ## VS Code ve Visual Studio
 
 Yeni .json dosyasını aç. Komutu çalıştırınca önceki dosyayı seç. Alan ve tür değişiklikleri terminale yazılır. Node.js 24+ gerekir.
