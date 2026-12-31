@@ -1,6 +1,20 @@
+# API Diff
+
+Compares sample API responses and reports fields that disappeared, changed type or are now missing from some array items. Value changes and ordering are ignored. Nothing is uploaded.
+
+**[Try it in the browser](https://osmantugraseker35-lab.github.io/api-diff/)** · [Türkçe](#sapma)
+
+Windows: [download api-diff.exe](https://github.com/osmantugraseker35-lab/api-diff/releases/latest/download/api-diff.exe). No installer, works offline, needs WebView2 (included in Windows 11). The file is unsigned, so Windows warns on first run. It checks GitHub for a new version at startup and updates itself.
+
+If you have an older `sapma.exe`, download `api-diff.exe` once by hand: the old file cannot update itself. Your saved work is kept.
+
+The interface opens in English; the button next to the theme button switches to Turkish. Command line (Node.js 22+, no packages): `node cli.mjs old.json new.json`. It exits with 1 on a removed field or a type change, 2 on bad input.
+
+---
+
 # sapma
 
-[Tarayıcıda dene](https://osmantugraseker35-lab.github.io/api-diff/) · [English demo](https://osmantugraseker35-lab.github.io/api-diff/?lang=en)
+[Tarayıcıda dene](https://osmantugraseker35-lab.github.io/api-diff/)
 
 API yanıtlarının örneklerini karşılaştırır. Bir alan kaybolduğunda, türü değiştiğinde veya dizideki nesnelerin yalnızca bir kısmında görülmeye başladığında haber verir. Değer değişikliklerini ve sıralamayı yok sayar. Tarayıcıda veri göndermez. Node.js 22+ ile ek paket gerekmez.
 
@@ -21,6 +35,8 @@ node --test
 ## İndir
 
 Windows için [api-diff.exe](https://github.com/osmantugraseker35-lab/api-diff/releases/latest/download/api-diff.exe): indirip çift tıkla, kurulum istemez, internetsiz çalışır. Dosya imzalı olmadığı için Windows ilk açılışta uyarır; "Ek bilgi", sonra "Yine de çalıştır" de. Microsoft Edge WebView2 gerekir, Windows 11'de hazır gelir. Program her açılışta yeni sürüm var mı diye GitHub'a bakar ve kendini günceller.
+
+Eski `sapma.exe` sende duruyorsa `api-diff.exe` dosyasını bir kez elle indir; eskisi kendini güncelleyemez. Kayıtların durur.
 
 ## VS Code ve Visual Studio
 

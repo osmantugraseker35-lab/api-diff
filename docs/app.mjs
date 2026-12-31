@@ -26,6 +26,11 @@ if (en) {
   el('lang').textContent = 'Türkçe';
   el('home').href = '/en/';
 }
+// Türkçede eski ad görünür.
+if (!en) {
+  document.title = 'Sapma · JSON';
+  document.querySelector('strong').textContent = 'sapma';
+}
 const a = el('a'), b = el('b'), out = el('out'), summary = el('summary');
 const names = { removed:t('− Silindi','− Removed'), added:t('+ Eklendi','+ Added'),
   type:t('↔ Tür değişti','↔ Type changed'), partial:t('≈ Kısmen eksik','≈ Partially missing') };
