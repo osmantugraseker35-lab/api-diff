@@ -32,3 +32,11 @@ test('CLI dili', () => {
   assert.match(run('a.json').stderr, /old\.json new\.json/);
   assert.equal(run('old.json','plus.json','--lang','de').status, 2);
 });
+test('--strict, --siki ile aynı', () => {
+  const run = (...args) => spawnSync(process.execPath, ['cli.mjs', ...args], {encoding:'utf8'});
+  assert.equal(run('old.json','plus.json','--strict').status, 1);
+  assert.equal(run('old.json','plus.json','--siki').status, 1);
+  assert.match(run('--help').stdout, /--strict/);
+  assert.doesNotMatch(run('--help').stdout, /--siki/);
+  assert.match(run('--help','--lang','tr').stdout, /--siki/);
+});

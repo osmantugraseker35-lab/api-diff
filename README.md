@@ -23,7 +23,7 @@ The first command shows the new `$.name` field. The second reports the same fiel
 | Code | Meaning |
 |---|---|
 | 0 | No difference, or only additions |
-| 1 | A field was lost or partly lost, or a type changed. With `--siki`, additions count too. |
+| 1 | A field was lost or partly lost, or a type changed. With `--strict` (or `--siki`), additions count too. |
 | 2 | File, usage, depth or JSON error |
 
 ## Download
@@ -72,7 +72,7 @@ node --test
 | Kod | Anlamı |
 |---|---|
 | 0 | Fark yok veya yalnızca ekleme var |
-| 1 | Alan kaybı, kısmi kayıp veya tür değişikliği var. --siki ile eklemeler de dahildir. |
+| 1 | Alan kaybı, kısmi kayıp veya tür değişikliği var. --siki (ya da --strict) ile eklemeler de dahildir. |
 | 2 | Dosya, kullanım, derinlik veya JSON hatası |
 
 ## İndir

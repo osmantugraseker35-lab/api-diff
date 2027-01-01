@@ -5,7 +5,7 @@ import { parseArgs } from 'node:util';
 
 const texts = {
   en: {
-    usage: 'node cli.mjs old.json new.json [--json] [--siki] [--lang en|tr]\n\n  --siki  exit with 1 on added fields too',
+    usage: 'node cli.mjs old.json new.json [--json] [--strict] [--lang en|tr]\n\n  --strict  exit with 1 on added fields too',
     invalid: name => name + ' does not contain valid JSON.',
     titles: { type: 'Type changed', removed: 'Removed', added: 'Added', partial: 'Missing in some records' },
     same: 'No structural difference.',
@@ -22,7 +22,7 @@ const texts = {
 let t = texts.en;
 try {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
-    json: { type: 'boolean' }, siki: { type: 'boolean' }, lang: { type: 'string' }, dil: { type: 'string' }, help: { type: 'boolean', short: 'h' }
+    json: { type: 'boolean' }, strict: { type: 'boolean' }, siki: { type: 'boolean' }, lang: { type: 'string' }, dil: { type: 'string' }, help: { type: 'boolean', short: 'h' }
   } });
   const wanted = values.lang ?? values.dil ?? 'en';
   if (!Object.hasOwn(texts, wanted)) throw new Error(wanted + ': tr, en');
@@ -39,7 +39,7 @@ try {
     if (values.json) console.log(JSON.stringify(changes, null, 2));
     else if (!changes.length) console.log(t.same);
     else for (const c of changes) console.log(t.titles[c.kind], c.path, c.from ?? '—', '→', c.to ?? '—');
-    if (changes.some(c => values.siki || c.kind !== 'added')) process.exitCode = 1;
+    if (changes.some(c => values.strict || values.siki || c.kind !== 'added')) process.exitCode = 1;
   }
 } catch (error) {
   console.error(error instanceof RangeError ? t.depth : error.message);
