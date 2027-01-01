@@ -34,12 +34,16 @@ if (!en) {
 const a = el('a'), b = el('b'), out = el('out'), summary = el('summary');
 const names = { removed:t('− Silindi','− Removed'), added:t('+ Eklendi','+ Added'),
   type:t('↔ Tür değişti','↔ Type changed'), partial:t('≈ Kısmen eksik','≈ Partially missing') };
+// Sonuç ekrandaysa dil değişince yeniden hesaplanır.
+let compared = false;
 function reset() {
+  compared = false;
   out.replaceChildren();
   summary.textContent = t('Sonuç için karşılaştırın.', 'Compare to see results.');
 }
 function run() {
   reset();
+  compared = true;
   const values = [];
   for (const input of [a,b]) {
     try { values.push(JSON.parse(input.value)); }
@@ -80,10 +84,20 @@ el('swap').onclick = () => { [a.value,b.value] = [b.value,a.value]; run(); };
 el('example').onclick = example;
 a.oninput = b.oninput = reset;
 example();
+try {
+  const carried = JSON.parse(sessionStorage.getItem('sapma-gecis'));
+  sessionStorage.removeItem('sapma-gecis');
+  if (carried) {
+    a.value = carried.a;
+    b.value = carried.b;
+    if (carried.compared) run(); else reset();
+  }
+} catch {}
 
 el('lang').addEventListener('click', () => {
   const next = en ? 'tr' : 'en';
   try { localStorage.setItem('sapma-lang', next); } catch {}
+  try { sessionStorage.setItem('sapma-gecis', JSON.stringify({ a: a.value, b: b.value, compared })); } catch {}
   const url = new URL(location.href);
   url.searchParams.set('lang', next);
   el('lang').href = url.href;

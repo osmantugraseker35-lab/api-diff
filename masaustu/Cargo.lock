@@ -1614,7 +1614,7 @@ dependencies = [
 
 [[package]]
 name = "sapma"
-version = "0.1.3"
+version = "0.1.4"
 dependencies = [
  "serde_json",
  "sha2 0.10.9",

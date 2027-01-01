@@ -23,3 +23,12 @@ test('CLI', () => {
   assert.equal(diff.status, 1);
   assert.equal(JSON.parse(diff.stdout)[0].kind, 'removed');
 });
+test('CLI dili', () => {
+  const run = (...args) => spawnSync(process.execPath, ['cli.mjs', ...args], {encoding:'utf8'});
+  assert.match(run('old.json','plus.json').stdout, /^Added \$\.name/);
+  assert.match(run('old.json','plus.json','--lang','tr').stdout, /^Eklendi \$\.name/);
+  assert.match(run('old.json','old.json').stdout, /^No structural difference/);
+  assert.match(run('old.json','old.json','--dil','tr').stdout, /^Yapısal fark bulunamadı/);
+  assert.match(run('a.json').stderr, /old\.json new\.json/);
+  assert.equal(run('old.json','plus.json','--lang','de').status, 2);
+});

@@ -10,7 +10,7 @@ English · [Türkçe](#sapma)
 
 It reports when a field disappears, changes type or starts to appear in only some of the objects in an array. Value changes and ordering are ignored. In the browser no data is sent anywhere. The command line needs Node.js 22+ and no packages.
 
-The interface opens in English; the button next to the theme button switches to Turkish. The command line speaks Turkish.
+The interface opens in English; the button next to the theme button switches to Turkish. The command line writes in English; add `--lang tr` for Turkish.
 
 ~~~sh
 node cli.mjs old.json plus.json
@@ -59,7 +59,7 @@ API yanıtı örneklerini karşılaştırıp kaybolan ya da türü değişen ala
 
 ![API Diff, Türkçe arayüz](docs/screenshot-tr.webp)
 
-API yanıtlarının örneklerini karşılaştırır. Bir alan kaybolduğunda, türü değiştiğinde veya dizideki nesnelerin yalnızca bir kısmında görülmeye başladığında haber verir. Değer değişikliklerini ve sıralamayı yok sayar. Tarayıcıda veri göndermez. Node.js 22+ ile ek paket gerekmez.
+API yanıtlarının örneklerini karşılaştırır. Bir alan kaybolduğunda, türü değiştiğinde veya dizideki nesnelerin yalnızca bir kısmında görülmeye başladığında haber verir. Değer değişikliklerini ve sıralamayı yok sayar. Tarayıcıda veri göndermez. Node.js 22+ ile ek paket gerekmez. Komut satırı İngilizce yazar, `--lang tr` eklersen Türkçe.
 
 ~~~sh
 node cli.mjs old.json plus.json
